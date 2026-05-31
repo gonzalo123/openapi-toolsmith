@@ -360,4 +360,4 @@ The generated tools are intentionally boring. That is a feature. The agent can b
 
 The next step would be to add stronger guardrails: endpoint allowlists, authentication strategies, versioned tools, and a review step before loading newly created code.
 
-And that's all. Full source code available on GitHub.
+And that's all. Full source code available on my [GitHub](https://github.com/gonzalo123/openapi-toolsmith).
