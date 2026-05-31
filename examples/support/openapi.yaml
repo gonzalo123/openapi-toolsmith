@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: Support Commerce API
+  version: "1.0"
+servers:
+  - url: http://127.0.0.1:8010
+paths:
+  /orders:
+    get:
+      operationId: list_orders
+      summary: List customer orders
+      description: Returns customer orders filtered by status or country.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: Order status, for example delayed or shipped.
+          schema:
+            type: string
+        - name: country
+          in: query
+          required: false
+          description: ISO country code.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Orders returned.
+  /orders/{order_id}:
+    get:
+      operationId: get_order
+      summary: Get one order
+      parameters:
+        - name: order_id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Order returned.
+        "404":
+          description: Order not found.
+  /discount-vouchers:
+    post:
+      operationId: create_discount_voucher
+      summary: Create a discount voucher for a customer order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - order_id
+                - percent
+              properties:
+                order_id:
+                  type: string
+                percent:
+                  type: integer
+                reason:
+                  type: string
+      responses:
+        "201":
+          description: Voucher created.
+

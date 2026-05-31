@@ -1,0 +1,34 @@
+[project]
+name = "openapi-toolsmith"
+version = "0.1.0"
+description = "A Strands meta-tooling PoC that generates API tools from OpenAPI specs at runtime."
+authors = [
+    {name = "Gonzalo Ayuso",email = "gonzalo123@gmail.com"}
+]
+requires-python = ">=3.13"
+dependencies = [
+    "rich (>=14,<15)",
+    "click (>=8.4.1,<9.0.0)",
+    "pydantic (>=2.13.4,<3.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "boto3 (>=1.43.18,<2.0.0)",
+    "strands-agents (>=1.41.0,<2.0.0)",
+    "strands-agents-tools (>=0.7.0,<0.8.0)"
+]
+
+[project.scripts]
+toolsmith = "meta.cli:cli"
+
+[tool.poetry]
+packages = [{include = "meta", from = "src"}]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.3,<10.0.0)"
+]
